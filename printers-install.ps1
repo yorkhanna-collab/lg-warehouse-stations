@@ -75,6 +75,22 @@ Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Enum\USB' -ErrorAction SilentlyCon
   if (Test-Path $dp) { Set-ItemProperty -Path $dp -Name 'EnhancedPowerManagementEnabled' -Value 0 -Type DWord -ErrorAction SilentlyContinue }
 }
 
+# Zebra driver: language-monitor status check OFF on every ZDesigner queue. pnputil /add-driver above resets
+# PrinterDriverData\Info to PI_StatusCheckType 5, and this ZD420c never answers the bidi query -> every raw/ShipStation
+# job wedges USB001 (memory feedback_zebra_driver_status_check_hangs_jobs; recurred 2026-11-08 on lg-station-3 when the
+# LG-PrinterInstall retry task re-ran this script). Re-assert 0 on every run.
+$infoXml = "<?xml version=`"1.0`"?>`r`n<PrinterData>`r`n`t<PI_TestMode>0</PI_TestMode>`r`n`t<PI_StatusCheckTimeout>0</PI_StatusCheckTimeout>`r`n`t<PI_StatusCheckType>0</PI_StatusCheckType>`r`n`t<PI_StreamLoggingEnabled>1</PI_StreamLoggingEnabled>`r`n`t<PI_StreamLoggingPath>C:\LG\zlog\</PI_StreamLoggingPath>`r`n</PrinterData>"
+New-Item -ItemType Directory -Force -Path (Join-Path $LgDir 'zlog') | Out-Null
+Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Print\Printers' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -like 'ZDesigner*' } | ForEach-Object {
+  $pdd = Join-Path $_.PSPath 'PrinterDriverData'
+  if (-not (Test-Path $pdd)) { New-Item -Path $pdd -Force | Out-Null }
+  $cur = (Get-ItemProperty $pdd -ErrorAction SilentlyContinue).Info
+  if ($cur -notmatch '<PI_StatusCheckType>0</PI_StatusCheckType>') {
+    Set-ItemProperty -Path $pdd -Name Info -Value $infoXml
+    Note 'zebra' ("{0}: PI_StatusCheckType forced to 0 (was {1})" -f $_.PSChildName, $(if ($cur -match '<PI_StatusCheckType>(\d)') { $Matches[1] } else { 'unset' })) 'OK'
+  } else { Note 'zebra' ("{0}: PI_StatusCheckType already 0" -f $_.PSChildName) }
+}
+
 # ---- 2. Network printers over IPP ----
 Write-Host "`n== Network printers (IPP) ==" -ForegroundColor Cyan
 $missing = @()
