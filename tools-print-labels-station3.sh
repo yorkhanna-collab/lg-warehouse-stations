@@ -1,14 +1,25 @@
 #!/bin/zsh
 # Print one or more 4x6 label PDFs on lg-station-3's ZD420 (raw ZPL, rotated 180). Usage: tools-print-labels-station3.sh a.pdf [b.pdf ...]
-set -e
-HOST=lynci@100.114.213.100; KEY=~/.ssh/id_ed25519_mini; D=$(mktemp -d); HERE=${0:a:h}
-LIST=""; i=0
-for pdf in "$@"; do i=$((i+1)); python3 "$HERE/tools-pdf2zpl.py" "$pdf" "$D/lbl-$i.zpl" ${=PDF2ZPL_ARGS}; LIST="$LIST,'C:\\LG\\lbl-$i.zpl'"; done
-cat > "$D/print-labels.ps1" <<PS
-\$q = 'ZDesigner ZD420-300dpi ZPL'
-foreach (\$f in @(${LIST#,})) { \$zpl = Get-Content -Raw -Path \$f; "\$f : " + (& 'C:\LG\send-zpl.ps1' -Printer \$q -Zpl \$zpl); Start-Sleep -Seconds 5 }
-"sent all files"
-PS
-# NO Get-Printer / Get-PrintJob in the runner: both hang for minutes over ssh (Get-PrintJob hung the 11/08 run). Multi-page PDFs print every page (tools-pdf2zpl.py); PDF2ZPL_ARGS='--first 2' etc. passes through. The Windows ssh shell is PowerShell: no '&' chaining.
-scp -q -i $KEY "$D"/lbl-*.zpl "$D/print-labels.ps1" "$HERE/send-zpl.ps1" $HOST:C:/LG/
-ssh -n -i $KEY $HOST "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\LG\\print-labels.ps1" 2>&1 | grep -v -i "post-quantum\|decrypt later\|openssh.com/pq\|^\*\*\s*$"
+# ONE JOB PER LABEL (11/09): a 9-label PDF sent as one 4.8 MB RAW job printed only labels 1-2, and the ssh never returned its "sent" line.
+# Each page is its own .zpl + its own capped ssh; the station logs every send to C:\LG\print-one.log, and the spooler counter
+# (qcount.ps1) is read before and after, so the proof is "totalJobs went up by N" + N log lines, not the ssh output.
+# NO Get-Printer / Get-PrintJob anywhere: both hang for minutes over ssh. The Windows ssh shell is PowerShell: no '&' chaining.
+HOST=lynci@100.114.213.100; KEY=~/.ssh/id_ed25519_mini; D=$(mktemp -d); HERE=${0:a:h}; TAG=$(date +%m%d%H%M%S)
+SSHO=(-n -o ConnectTimeout=10 -i $KEY); FILT='post-quantum|decrypt later|openssh.com/pq|^\*\*\s*$'
+cap() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+qcount() { cap 40 ssh $SSHO $HOST "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\LG\\qcount.ps1" 2>&1 | grep -v -i -E "$FILT" | grep -o 'totalJobs=[0-9]*' | cut -d= -f2; }
+n=0
+for pdf in "$@"; do
+  pages=$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')
+  for p in $(seq 1 $pages); do n=$((n+1)); python3 "$HERE/tools-pdf2zpl.py" "$pdf" "$D/l$TAG-$(printf %03d $n).zpl" --first $p --last $p >/dev/null; done
+done
+cap 90 scp -q -o ConnectTimeout=10 -i $KEY "$D"/l$TAG-*.zpl "$HERE/print-one.ps1" "$HERE/qcount.ps1" "$HERE/send-zpl.ps1" $HOST:C:/LG/ || cap 90 scp -q -o ConnectTimeout=10 -i $KEY "$D"/l$TAG-*.zpl "$HERE/print-one.ps1" "$HERE/qcount.ps1" "$HERE/send-zpl.ps1" $HOST:C:/LG/ || { echo "scp to station 3 FAILED"; exit 1; }
+before=$(qcount)
+for f in "$D"/l$TAG-*.zpl; do
+  cap 45 ssh $SSHO $HOST "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\LG\\print-one.ps1 C:\\LG\\${f:t}" 2>&1 | grep -v -i -E "$FILT"
+  sleep 5
+done
+after=$(qcount)
+logged=$(cap 40 ssh $SSHO $HOST "powershell -NoProfile -Command Get-Content C:\\LG\\print-one.log" 2>&1 | grep -c "l$TAG-.*: sent")
+echo "labels=$n logged_sent=$logged spooler_jobs ${before:-?} -> ${after:-?}"
+[[ "$logged" == "$n" ]] && echo "OK all $n sent" || { echo "MISMATCH: $logged of $n logged as sent"; exit 2; }
