@@ -23,7 +23,10 @@ public class Paper {
     bool g = SetPrinterW(h, 8, info, 0); int ge = Marshal.GetLastWin32Error(); // global default
     bool u = SetPrinterW(h, 9, info, 0); int ue = Marshal.GetLastWin32Error(); // per-user default
     Marshal.FreeHGlobal(info); Marshal.FreeHGlobal(cur); Marshal.FreeHGlobal(nxt); ClosePrinter(h);
-    return before + " | " + after + " | global=" + g + (g ? "" : "(" + ge + ")") + " user=" + u + (u ? "" : "(" + ue + ")");
+    // Level 9 (per-user default) fails with error 50 from an SSH logon. The per-user DEVMODE (HKCU\Printers\DevModePerUser) is what
+    // Chrome and every desktop app actually print with, so a run that reports user=False has NOT changed what the packer gets.
+    return before + " | " + after + " | global=" + g + (g ? "" : "(" + ge + ")") + " user=" + u + (u ? "" : "(" + ue + ")")
+      + (u ? "" : "  *** PER-USER DEFAULT NOT SET: rerun inside the desktop session (run-interactive.ps1), or the packer still prints the old size ***");
   }
 }
 "@

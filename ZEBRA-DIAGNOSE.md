@@ -41,6 +41,14 @@ ZD420 SGD (returns `?`).
 - **Stuck replies / "no reply" to everything** → a previous query process is still holding the USB handle.
   Find and kill stray `powershell` running `zebra-status`/`zusb`.
 
+## A second PC printing to a shared ZD420c (station 4 → `ZD420 LEFT`, 2026-11-12)
+Symptom: "station N is not connected to the printer", nothing comes out, and afterwards the printer is dead for its own PC too.
+- Read `ezpl.print_method` + `device.command_override.list` on the PRINTER. A new ZDesigner queue stamps `^MTT ^JUS` per job; without
+  `^MT` in the override list one job puts a cartridge-less ZD420c into ribbon-out + paused (`00010002`). Fix on the printer, not the driver.
+- Read the page size the PACKER gets: `devmode-read.ps1` prints the global default and the per-user one (`HKCU\Printers\DevModePerUser`).
+  Over SSH `set-label-size.ps1` can only set the global one (`user=False(50)`); run it through `run-interactive.ps1` to set both.
+- Prove it with `driver-test-label.ps1` through `run-interactive.ps1` (driver job, desktop session), then `~HQES` must still read 0.
+
 ## Gotcha
 Only one process can read the Zebra's USB at a time. Never leave a query hanging.
 
