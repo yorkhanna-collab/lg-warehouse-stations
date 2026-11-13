@@ -1,5 +1,13 @@
 # STATUS — lg-warehouse-stations
 
+**2026-11-13 15:35 PT — Finale Product ID labels ("print barcodes for …"): 6 labels sent to `ZD420 LEFT`, script fixed twice on the way.**
+York: "print barcodes for gts 2023 1, 22b x2, 24d 1, 131 proof 1, 23b 1" then "sku barcodes like i told u about last time … Print Product ID Label".
+- Sent, one RAW job per label, each logged `sent` in `C:\LG\print-finale-label.log` on st-1: `GTS2023` ×1 (15:28:21), `STAGGJR 22B` ×2 (15:31:00), `STAGGJR 24D` ×1 (15:31:48), `STAGGJR 18` ×1 (15:33:11), `STAGGJR 23B` ×1 (15:33:56). No count back from the floor.
+- **Defect 1:** the inline `powershell -Command "… -Printer \"ZD420 LEFT\" …"` died in the PowerShell parser ("The string is missing the terminator") and printed nothing while the script still exited 0. Now: new station-side `print-finale-label.ps1` (`-f` zpl file, `-n` copies, one RAW job per copy, logs each send) called with `-File`.
+- **Defect 2:** a product ID with a space (`STAGGJR 22B`) never opened in Finale, the capture grep matched nothing and the script exited 1 silently. Now the ID is URL-encoded (`%20`) before the capture; the stale `label.pdf` on the mini is removed first so an old label cannot be re-sent.
+- New usage: `tools-print-finale-upc-label.sh "<Finale product ID>" [copies]`; it prints the rendered `label png:` path so the label can be looked at.
+- A SKU created on Shopify minutes ago is not in Finale yet (capture fails): on the mini `cd ~/projects/finale-hygiene && node oneoff/finale-run-task.mjs 100001 SYNC_PRODUCTS`, both new Stagg SKUs existed ~2 min later.
+
 **2026-11-12 17:10 PT — 5th machine: `lg-station-5` = STATION_5_LAPTO, the ENGRAVER laptop (HP Laptop 15-da0xxx, Windows 11 Home 23H2, i5-8250U, 12 GB, account `yorkh`, 100.84.6.84, LAN 192.168.1.212, Wi-Fi "Air flex" 2.4 GHz). DONE; LightBurn licensed and talking to the laser; Woodford job staged.**
 York: "new laptop, station 5, on the wifi. set it up fully how we do. it's gonna be used for the engraving machine so we need lightburn and everything … fully setup the woodford design too."
 - **Join:** found on the gateway table as `Station_5_Lapto` (every port filtered). One-off untagged Tailscale key (2 days, id `khUSCH7Sb911CNTRL`, console via the HEADED lane: GitHub's "Authorize tailscale" button never enabled in the headless lane), one-liner to York's Slack DM, pasted 16:08, joined 16:09, SSH up 16:15, key expiry disabled. sshd keys + `lgadmin`, power/USB hardening, `LG-ConnectWatchdog` from `station-setup.ps1`.
