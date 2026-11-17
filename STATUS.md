@@ -1,5 +1,12 @@
 # STATUS — lg-warehouse-stations
 
+**2026-11-16 18:55 PT — station 5 laser: paper-mask + gold-fill test on the rotary. It works. Laser still in ROTARY mode.**
+- York taped the Tapatio test bottle with paper transfer tape, put the red dot mid-tape and said "u can push the design go ahead". Sent the open `Ballo Tapatio ROTARY` job unchanged (ENGRAVE 85 mm/s 60 %, Mirror Output OFF, Start From Current Position, Job Origin center). Controller read X 373.76 / Y 248.44 before Start (Move tab → Get Position), same as his panel photo. Start clicked 18:24:55.
+- Result: letters cut clean through the tape, tape and the islands inside B / a / o stayed stuck. Half filled with Rub 'n Buff Gold Leaf, half with the Krylon leafing pen, peeled when touch-dry, no wiping: crisp edges, no bleed. York picked **Rub 'n Buff** (even coverage; the pen side is shinier but patchy).
+- Photos: `~/Documents/LG-Engraving/ballo-tapatio/mask-test-20261116/` (1 taped, 2 panel, 3 engraved through tape, 4 + 5 after the peel).
+- Open: York's thumb-rub test Tue 11/17; first real Woodford (flat bed) = Rotary Setup → Enable Rotary OFF, Y cable back on the gantry, panel Reset. LightBurn still has `Ballo Tapatio ROTARY *` open with unsaved layer-output changes (ENGRAVE on); the right-hand dock was left on the Move tab.
+- `tools-remote-gui/shot.png` + `ui.out` are per-run output, now git-ignored.
+
 **2026-11-13 18:10 PT — station 5 laser is in ROTARY mode (York engraved "Ballo" on a Tapatio Reposado 750 ml as a gift; done, "good ty").**
 - Left as: **Enable Rotary ON, Mirror Output to Rotary OFF** (Roller, Y axis, 6900 steps/rotation, roller 63.5 mm), rotary lying left-right on the bed with the **motor end on the right**, bottle neck to the left. **Before the next flat-bed Woodford: Rotary Setup → Enable Rotary OFF, Y cable back on the gantry, panel Reset.**
 - Job `C:\LG\engraving\Ballo Tapatio ROTARY.lbrn2` + run sheet `BALLO-ROTARY-HOW-TO.txt`; source and generator on the MacBook `~/Documents/LG-Engraving/ballo-tapatio/make_ballo.py <width_mm> <left|right> [flip]` (writes the .lbrn2 directly: two layers, TAPE TEST 300 mm/s 12 % and ENGRAVE 85 mm/s 60 %). The copy open in LightBurn has unsaved layer-output changes (ENGRAVE on); on disk the test layer is the one switched on.
