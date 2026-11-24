@@ -59,6 +59,12 @@ another PC goes to whatever THAT browser is set to. Before touching a printer, l
 received: `%LocalAppData%\Temp\ShipStation Connect\*.pdf` timestamps on all three PCs. 9/24: three "nothing
 printed" attempts had landed on the middle GX420t from a device still set to the middle printer.
 
+## ShipStation shows the station with "No Printers connected"
+Connect on that PC is signed out, even though the app is running and the tray icon looks normal (station 4, 2026-11-23: log line
+`Shell - Workstation auth lost`, reason `noRefreshToken`). Check: `powershell -File C:\LG\connect-auth.ps1` → `CONNECT signedout`.
+`~/bin/fleet-scan` runs that on stations 1-4. Fix = sign in again on the PC's own screen: `HOST=st4 tools-remote-gui/ui.sh`, restart
+Connect, "Log in with browser", emailed code from `~/.playwright-google/ss-code.py`. Steps in STATUS.md, 2026-11-23.
+
 ## Label size (label printed as a small box on 4x6 stock)
 Every ZDesigner queue here defaulted to a 3.00" x 2.00" page (`dmPaperWidth 762 / dmPaperLength 508`), so the driver
 shrank ShipStation's ~4.86x6.25in label to fit 3x2. Fix per queue:
