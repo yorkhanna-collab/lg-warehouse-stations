@@ -1,0 +1,7 @@
+^XA^CI28^PW1200^LL1800^LH0,0
+^FO810,110^A0R,320,300^FDENG-01^FS
+^FO670,110^A0R,120,110^FDENGRAVING SHELF^FS
+^FO300,110^BY7,3^BCR,330,N,N,N^FDENG-01^FS
+^FO186,110^A0R,64,60^FDFinale sublocation: bottles out for engraving^FS
+^FO104,110^A0R,56,52^FDScan this shelf, then the bottle.   Liquor Geeks^FS
+^PQ1^XZ
