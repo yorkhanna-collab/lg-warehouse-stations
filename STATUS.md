@@ -1,5 +1,14 @@
 # STATUS — lg-warehouse-stations
 
+**2026-11-26 — York's home Windows PC (`yorks-pc`, 100.71.87.97) now has admin SSH to every station.** Its key (comment `windows-pc`) was appended to
+`administrators_authorized_keys` on lg-station-1..5 and arrow-thinkpad through the mini, and added to `$AuthorizedKeys` in `station-setup.ps1` so a re-run or a
+new station carries it (that commit is LOCAL on the mini until pushed). Verified from the PC: `ssh lg-station-N` lands as the packer account, admin=True, on all six.
+- Logins: 1 `Lakeside T-Mobile` · 2 `liquor geeks` · 3 `lynci` · 4 `LP Telecom` · 5 `yorkh` (STATION_5_LAPTO, 100.84.6.84) · arrow-thinkpad `lynci`.
+- **lg-station-5 runs McAfee Firewall**, which drops inbound 22 from every tailnet peer except the mini (tested from yorks-pc and from lg-station-1; TSMP ping
+  passes, so it is the host firewall, not Tailscale; the `LG SSH (tailnet+LAN)` Windows rule is present but McAfee is the registered firewall). Reach it with
+  `ssh -J macmini yorkh@100.84.6.84`. McAfee was left as found.
+- None of the six has Claude Code installed.
+
 **2026-10-29 16:50 PT — RIGHT packing PC REPLACED: `lg-station-3` is now `LIQUORGEEKS` (Lenovo F0G100NLUS, Windows 11 Home, account `lynci`, 100.114.213.100). DONE, printing.**
 The old DESKTOP-UKL2D68 died 10/29; York pasted the one-liner on the new PC (one-off untagged Tailscale key, `-Station 3`; joined 15:25 PT, the
 OpenSSH capability install took ~14 min, key expiry disabled, the dead node was renamed `lg-station-3-dead` to free the name). Everything else was
