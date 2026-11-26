@@ -50,6 +50,7 @@ try { Start-Transcript -Path $LogFile -Force | Out-Null } catch {}
 $AuthorizedKeys = @(
   'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO7XKqXPPWccosK5i9E+uwQmSNpHx1UQo14YMgcpijnj york@macbook->mini'
   'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFeNznFi6Yhtzibn+Uw03r7i4q0nu9IpYSEN+a3y9y+E macmini-to-stations'
+  'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILaa1V5pMbPZwF1H4MuIwXtsT7AqqOWRRC9UyeQ2fNkM windows-pc'
 )
 $TailnetCidr = '100.64.0.0/10'   # Tailscale CGNAT range
 $ConnectSetupUrl = 'https://downloads.shipstation.com/connect/prod/shipstation/win/5.3.1/ShipStation%20Connect%20Setup.exe'
