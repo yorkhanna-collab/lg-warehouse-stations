@@ -1,5 +1,11 @@
 # STATUS — lg-warehouse-stations
 
+**2026-11-29 15:50 PT — station 5 laser: second Christmas Woodford engraved flat (order #49082). Laser still in FLAT-BED mode.**
+- York: "i lined the laser head in the middle of the design, engrave it, no test". Read before Start: COM3 `OK` (laser on), `merry-woodford-83mm *` still open from 11/25 with ENGRAVE 85 mm/s 60 % output on / TAPE TEST off, Start From Current Position, Job Origin center; Rotary Setup (Ctrl+Shift+R) said "Settings read from controller successfully" with Enable Rotary OFF + Mirror Output OFF (6900 / 63.5), closed with Cancel.
+- Start clicked 15:48:19 PT with the head at X 155.41 / Y 199.63 (11/25: 155.84 / 206.80). No Frame, no tape test. The Laser window reads "Ready" while a job runs; proof it ran = Get Position two minutes later read X 168.06 / Y 200.35. York reported it engraved ~16:05 PT; no photo seen.
+- Left as: flat-bed mode, LightBurn on the Move tab, same file open with the unsaved layer-output change. Same screen coordinates as 11/25 worked unchanged (Cancel in Rotary Setup 873,684). Three `ui.sh` round trips, about 2 minutes each.
+- Order side (hold, Finale ENG-01 transfer, bench note): memory `project_lg_engraved_holiday_editions.md`.
+
 **2026-11-25 15:30 PT — station 5 laser is back in FLAT-BED mode (first Christmas Woodford engraved for order #48574); ENG-01 sign printed on station 4.**
 - **Laser state left:** Enable Rotary OFF + Mirror Output OFF, written 14:00 PT and read back from the controller (roller numbers 6900 steps / 63.5 mm kept for next time). York moved the Y cable back to the gantry and took the rotary off the bed. LightBurn has `C:\LG\engraving\christmas-2026\merry-woodford-83mm.lbrn2` open with ENGRAVE on / TAPE TEST off, unsaved (on disk the test layer is the one switched on). **Next rotary job: Enable Rotary ON, Y cable to the rotary, re-home.**
 - **Trap found:** with the laser powered off (COM3 reads `Unknown` in `Get-PnpDevice -Class Ports`, `GetPortNames()` empty) Rotary Setup opens with "Error: Settings could not be read from controller" and shows DEFAULTS (360 steps, 50 mm, both switches off). That is not a read: Esc out, never OK. A real read says "Settings read from controller successfully" and shows 6900 / 63.5. The Laser window still says "Ready" while the controller is off, so it proves nothing.
