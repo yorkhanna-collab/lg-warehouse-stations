@@ -1,5 +1,12 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-02 ~15:15 PT — station 5 laser is in ROTARY mode for order #49569 (2 x Buffalo Trace "Merry Christmas"); not run by a session.**
+- State a session left (about 12:30 PT; York may have run the job himself since, nothing here confirms it): Enable Rotary ON; LightBurn has `merry-buffalo-trace-62mm` open with TAPE TEST output on / ENGRAVE off. After any rotary switch change the machine must be homed (panel Reset, bottle off) before a job. Sessions do not move the head unless York says so.
+- For this bottle the 62 mm art does not fit above the buffalo label; `merry-buffalo-trace-50mm.lbrn2` (50 x 17.1 mm, the smallest the generator passes; 46 mm fails as too fine) is in `C:\LG\engraving\christmas-2026\`. Plan: tape test with the bottom of "Christmas" 3-4 mm above the label's high point. York's word "open the 50" = swap the file.
+- New on the laptop the same day: `merry-veuve-clicquot-62mm.lbrn2`, `holidays-veuve-clicquot-62mm.lbrn2` (Veuve replaced Buffalo Trace on the site) and the updated `RUN-SHEET-test-bottles.txt` with a Veuve section.
+- `tools-remote-gui/ui.sh` trap: a bare `click` or `keys` can land in the ssh terminal window. Put `activate|<window title>` first (`activate|Open Project`, `activate|Save Project`, `activate|Rotary Setup`).
+- Order side (hold, ENG-01 transfer of the 2 bottles from 12-07, release): memory `project_lg_engraved_holiday_editions.md`.
+
 **2026-11-29 15:50 PT — station 5 laser: second Christmas Woodford engraved flat (order #49082). Laser still in FLAT-BED mode.**
 - York: "i lined the laser head in the middle of the design, engrave it, no test". Read before Start: COM3 `OK` (laser on), `merry-woodford-83mm *` still open from 11/25 with ENGRAVE 85 mm/s 60 % output on / TAPE TEST off, Start From Current Position, Job Origin center; Rotary Setup (Ctrl+Shift+R) said "Settings read from controller successfully" with Enable Rotary OFF + Mirror Output OFF (6900 / 63.5), closed with Cancel.
 - Start clicked 15:48:19 PT with the head at X 155.41 / Y 199.63 (11/25: 155.84 / 206.80). No Frame, no tape test. The Laser window reads "Ready" while a job runs; proof it ran = Get Position two minutes later read X 168.06 / Y 200.35. York reported it engraved ~16:05 PT; no photo seen.
