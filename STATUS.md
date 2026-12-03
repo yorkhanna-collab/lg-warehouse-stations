@@ -1,5 +1,13 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-02 18:05 PT — station 5 laser: #49569 bottle 1 (Buffalo Trace "Merry Christmas") engraved on the rotary; bottle 2 not run yet. Laser still in ROTARY mode.**
+- York peeled the paper label and placed the design in the middle of the bare glass. Read before running: COM3 `OK`, Rotary Setup read from the controller (Roller, Enable Rotary ON, Mirror OFF, 6900 / 63.5).
+- Paper test 17:46:52 PT at X 417.40 / Y 279.61 with the test layer turned down to 500 mm/s, 12 %, 0.3 mm (the old 300 / 12 / 0.1 cut through the paper): upright, not mirrored, tape only bleached.
+- York: bigger, no more test. Design scaled to 80 x 27.3 mm in LightBurn, ENGRAVE 85 mm/s 60 % through the paper tape, Start 17:57:22 PT from X 411.36 / Y 273.45; controller back at 0 / 0 by 18:01 = job done. Result photo not seen.
+- Open in LightBurn and saved: `C:\LG\engraving\christmas-2026\merry-buffalo-trace-80mm-middle.lbrn2` (ENGRAVE on, TAPE TEST off). Bottle 2: York rolls Y off zero (>= 50) and places the dot, then Start on his word.
+- `tools-remote-gui/ui.sh`: begin every steps file with `wait|3` before `activate|LightBurn`; the helper's own terminal window can pop up over LightBurn after the activate and swallow the clicks (a Frame click was lost that way today).
+- Before the next flat-bed bottle: Enable Rotary OFF, Y cable back on the gantry, panel Reset.
+
 **2026-12-02 ~15:15 PT — station 5 laser is in ROTARY mode for order #49569 (2 x Buffalo Trace "Merry Christmas"); not run by a session.**
 - State a session left (about 12:30 PT; York may have run the job himself since, nothing here confirms it): Enable Rotary ON; LightBurn has `merry-buffalo-trace-62mm` open with TAPE TEST output on / ENGRAVE off. After any rotary switch change the machine must be homed (panel Reset, bottle off) before a job. Sessions do not move the head unless York says so.
 - For this bottle the 62 mm art does not fit above the buffalo label; `merry-buffalo-trace-50mm.lbrn2` (50 x 17.1 mm, the smallest the generator passes; 46 mm fails as too fine) is in `C:\LG\engraving\christmas-2026\`. Plan: tape test with the bottom of "Christmas" 3-4 mm above the label's high point. York's word "open the 50" = swap the file.
