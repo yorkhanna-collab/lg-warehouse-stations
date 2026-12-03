@@ -3,6 +3,7 @@
 **2026-12-03 12:05 PT — station 5 laser: #49569 bottle 2 engraved on the rotary; both bottles of the order are lasered. Laser still in ROTARY mode.**
 - York: "2nd one is ready go". Same file `merry-buffalo-trace-80mm-middle` (80 x 27.3 mm, ENGRAVE 85 mm/s 60 %, TAPE TEST off), no test, no Frame. Rotary Setup re-read from the controller first (ON, Mirror OFF, 6900 / 63.5).
 - Start 12:00:51 PT from X 410.89 / Y 266.97; mid-job read 12:02:37 showed the head moving; controller at 0 / 0 by 12:04:28 = done, about 3.5 minutes a bottle.
+- 12:16 PT: York said "engraved"; hold released on ShipStation 346851157 (awaiting_shipment, read back), bench note posted in #shipping-alerts. Left open in LightBurn: `merry-buffalo-trace-80mm-middle`, ENGRAVE on.
 - Before the next flat-bed bottle: Enable Rotary OFF, Y cable back on the gantry, panel Reset.
 
 **2026-12-02 18:05 PT — station 5 laser: #49569 bottle 1 (Buffalo Trace "Merry Christmas") engraved on the rotary; bottle 2 not run yet. Laser still in ROTARY mode.**
