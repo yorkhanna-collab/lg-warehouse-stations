@@ -1,5 +1,13 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-08 14:05 PT — station 5 laser: first logo bottle (Agave Vault AV1014, El Jolgorio, rotary) and a flat Woodford (#50930) engraved in one session. Laser left in FLAT-BED mode.**
+- Link was down at 12:54 (no COM3 in `Get-PnpDevice -Class Ports`, Rotary Setup "could not be read", Get Position stuck at 0 / 0): York re-plugged the USB cable, COM3 `OK` at 12:58, Rotary Setup read from the controller (Roller, Enable Rotary ON, Mirror OFF, 6900 / 63.5).
+- AV1014: `C:\LG\engraving\av1014\AV1014 Logo ROTARY 32mm.lbrn2` (customer JPEG traced by `~/Documents/LG-Engraving/av1014-el-jolgorio/make_logo.py`). Frame 13:13, tape test 500 / 12 / 0.3 at 13:21 from X 500.79 / Y 137.48, real pass 85 / 60 / 0.1 through the paper tape at 13:28. With Start From = Current Position the head came back to the start point after the test, so no re-placing. York gold-filled it; photos in `~/Documents/LG-Engraving/av1014-el-jolgorio/finished/`.
+- Flat again for #50930: York power-cycled and moved the Y cable, then "the y is stopping at half way" = Enable Rotary still ON. Switched OFF 13:49 and read back. `merry-woodford-83mm` Start 13:58 from X 157.32 / Y 237.33, ENGRAVE 85 / 60, no test, no Frame.
+- `ui.sh` notes: Rotary Setup opens with `keys|^+r`; in the Open Project dialog click the File name box (327,442) before typing the path; the unsaved-changes prompt is `activate|Save Project` + Discard (689,492). Layer Output switches: row 1 at 1206,219, row 2 at 1206,243. Start 1215,563, Frame 1011,601, Get Position 1010,216 (Move tab 1080,485).
+- Left as: flat-bed mode, `merry-woodford-83mm *` open with ENGRAVE on / TAPE TEST off (unsaved). Next rotary job: Enable Rotary ON, Y cable to the rotary, re-home.
+- Order side (ShipStation hold tag, Finale ENG-01 moves, bench notes): memories `project_agave_vault_buildout.md` and `project_lg_engraved_holiday_editions.md`.
+
 **2026-12-03 12:05 PT — station 5 laser: #49569 bottle 2 engraved on the rotary; both bottles of the order are lasered. Laser still in ROTARY mode.**
 - York: "2nd one is ready go". Same file `merry-buffalo-trace-80mm-middle` (80 x 27.3 mm, ENGRAVE 85 mm/s 60 %, TAPE TEST off), no test, no Frame. Rotary Setup re-read from the controller first (ON, Mirror OFF, 6900 / 63.5).
 - Start 12:00:51 PT from X 410.89 / Y 266.97; mid-job read 12:02:37 showed the head moving; controller at 0 / 0 by 12:04:28 = done, about 3.5 minutes a bottle.
