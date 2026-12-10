@@ -1,9 +1,9 @@
 # STATUS — lg-warehouse-stations
 
-**2026-12-10 12:30 PT — station 5 laser: AV1016 text job staged ("2027 / BANNATYNE" on a Don Julio 1942 Lunar New Year, Agave Vault). NOT engraved yet. Laser was powered off and is still in FLAT-BED mode.**
+**2026-12-10 12:30 PT — station 5 laser: AV1016 text job staged ("2027 / BANNATYNE" on a Don Julio 1942 Lunar New Year, Agave Vault). NOT engraved yet. Laser in ROTARY mode since 12:37 PT.**
 - Open in LightBurn: `C:\LG\engraving\av1016\AV1016 2027 BANNATYNE 2-LINE ROTARY 55mm CONE.lbrn2` (no unsaved changes; ENGRAVE 85 / 60 output OFF, TAPE TEST 500 / 12 / 0.3 output ON; Start From Current Position, Job Origin center). The Woodford file's unsaved layer toggles were discarded.
 - CONE = art stretched x1.12 around the bottle (61.6 mm in the file, 55 x 13.6 mm on the glass): the rollers drive the bottle at its 72 mm base, the text band is about 64 mm across. Photo estimates; the tape test decides. Run sheet next to the file: `AV1016-HOW-TO.txt`. Source: `~/Documents/LG-Engraving/av1016-dj1942-bannatyne/make_text.py "2027|BANNATYNE" 55 cone=1.12`.
-- Next: York moves the Y cable to the rotary and powers on; then Rotary Setup (`keys|^+r`) must read from the controller and Enable Rotary goes ON (Roller, Y axis, Mirror OFF, 6900 / 63.5); York presses Reset with the bottle off; Frame, tape test, real pass.
+- **12:37 PT: laser came on (COM3 OK); Enable Rotary switched ON and read back from the controller (Roller, Y axis, Mirror OFF, 6900 / 63.5). Laser is in ROTARY mode. York still has to press Reset with the bottle off.** Earlier plan was: York moves the Y cable to the rotary and powers on; then Rotary Setup (`keys|^+r`) must read from the controller and Enable Rotary goes ON (Roller, Y axis, Mirror OFF, 6900 / 63.5); York presses Reset with the bottle off; Frame, tape test, real pass.
 - Order side: memory `project_agave_vault_buildout.md` (last block). Engraving was switched off on every store the same day: `project_lg_engraved_holiday_editions.md`.
 
 **2026-12-08 14:05 PT — station 5 laser: first logo bottle (Agave Vault AV1014, El Jolgorio, rotary) and a flat Woodford (#50930) engraved in one session. Laser left in FLAT-BED mode.**
