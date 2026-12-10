@@ -1,5 +1,11 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-10 12:30 PT — station 5 laser: AV1016 text job staged ("2027 / BANNATYNE" on a Don Julio 1942 Lunar New Year, Agave Vault). NOT engraved yet. Laser was powered off and is still in FLAT-BED mode.**
+- Open in LightBurn: `C:\LG\engraving\av1016\AV1016 2027 BANNATYNE 2-LINE ROTARY 55mm CONE.lbrn2` (no unsaved changes; ENGRAVE 85 / 60 output OFF, TAPE TEST 500 / 12 / 0.3 output ON; Start From Current Position, Job Origin center). The Woodford file's unsaved layer toggles were discarded.
+- CONE = art stretched x1.12 around the bottle (61.6 mm in the file, 55 x 13.6 mm on the glass): the rollers drive the bottle at its 72 mm base, the text band is about 64 mm across. Photo estimates; the tape test decides. Run sheet next to the file: `AV1016-HOW-TO.txt`. Source: `~/Documents/LG-Engraving/av1016-dj1942-bannatyne/make_text.py "2027|BANNATYNE" 55 cone=1.12`.
+- Next: York moves the Y cable to the rotary and powers on; then Rotary Setup (`keys|^+r`) must read from the controller and Enable Rotary goes ON (Roller, Y axis, Mirror OFF, 6900 / 63.5); York presses Reset with the bottle off; Frame, tape test, real pass.
+- Order side: memory `project_agave_vault_buildout.md` (last block). Engraving was switched off on every store the same day: `project_lg_engraved_holiday_editions.md`.
+
 **2026-12-08 14:05 PT — station 5 laser: first logo bottle (Agave Vault AV1014, El Jolgorio, rotary) and a flat Woodford (#50930) engraved in one session. Laser left in FLAT-BED mode.**
 - Link was down at 12:54 (no COM3 in `Get-PnpDevice -Class Ports`, Rotary Setup "could not be read", Get Position stuck at 0 / 0): York re-plugged the USB cable, COM3 `OK` at 12:58, Rotary Setup read from the controller (Roller, Enable Rotary ON, Mirror OFF, 6900 / 63.5).
 - AV1014: `C:\LG\engraving\av1014\AV1014 Logo ROTARY 32mm.lbrn2` (customer JPEG traced by `~/Documents/LG-Engraving/av1014-el-jolgorio/make_logo.py`). Frame 13:13, tape test 500 / 12 / 0.3 at 13:21 from X 500.79 / Y 137.48, real pass 85 / 60 / 0.1 through the paper tape at 13:28. With Start From = Current Position the head came back to the start point after the test, so no re-placing. York gold-filled it; photos in `~/Documents/LG-Engraving/av1014-el-jolgorio/finished/`.
