@@ -1,5 +1,12 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-11 15:56 PT — station 5 laser: Jacob Mansour's "Mosher Design Co." logo for a Blanton's Gold is open in LightBurn, NOT engraved. The three Woodford "Merry Christmas" bottles (#51602, #51608, #51692) were engraved by York and released 15:43 PT.**
+
+- LightBurn has `C:\LG\engraving\jacob-mosher\Mosher Logo Blantons Gold FLAT 28mm.lbrn2` open (28.0 x 21.9 mm, last year's Orchard width). TAPE TEST layer output ON (500 mm/s, 12 %, 0.3 mm), ENGRAVE layer output OFF (85 mm/s, 60 %, 0.1 mm). Start From = Current Position, Job Origin = centre. Flat bed, bottle on its back, neck to the back.
+- A 32 mm version (32.0 x 25.0 mm), both proofs and the run sheet `MOSHER-BLANTONS-GOLD-HOW-TO.txt` are in the same folder. Source + generator on the MacBook: `~/Documents/LG-Engraving/jacob-mosher-blantons-gold/make_logo.py <width_mm>` (phone number row cut off, thin text thickened).
+- Jacob asked for a proof on something random first: run TAPE TEST on taped scrap glass, then ENGRAVE on the scrap, and only then the Blanton's. Gold fill after, like last year.
+- The Woodford file `merry-woodford-83mm.lbrn2` was closed without saving its layer toggles (art unchanged at 83 x 28.3 mm).
+
 **2026-12-11 13:40 PT — station 5 laser: three Woodford "Merry Christmas" bottles staged for LG #51602, #51608, #51692. NOT engraved yet. Laser was powered OFF at 13:32 PT (COM3 "Unknown").**
 - Open in LightBurn: `C:\LG\engraving\christmas-2026\merry-woodford-83mm.lbrn2` (83 x 28 mm; ENGRAVE 85 / 60 output ON, TAPE TEST output OFF, unsaved; Start From Current Position, Job Origin center). Flat-bed as left 12/10; Rotary Setup not opened with the laser off.
 - Opened with `keys|^o`, `activate|Open Project`, `click|327|442`, path, `{ENTER}` (no unsaved prompt this time). Layer Output switches: ENGRAVE (1205,219), TAPE TEST (1205,243).
