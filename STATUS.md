@@ -1,5 +1,10 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-11 13:40 PT — station 5 laser: three Woodford "Merry Christmas" bottles staged for LG #51602, #51608, #51692. NOT engraved yet. Laser was powered OFF at 13:32 PT (COM3 "Unknown").**
+- Open in LightBurn: `C:\LG\engraving\christmas-2026\merry-woodford-83mm.lbrn2` (83 x 28 mm; ENGRAVE 85 / 60 output ON, TAPE TEST output OFF, unsaved; Start From Current Position, Job Origin center). Flat-bed as left 12/10; Rotary Setup not opened with the laser off.
+- Opened with `keys|^o`, `activate|Open Project`, `click|327|442`, path, `{ENTER}` (no unsaved prompt this time). Layer Output switches: ENGRAVE (1205,219), TAPE TEST (1205,243).
+- Order side (Finale ENG-01, ShipStation lines, #51602 address): memory `project_lg_engraved_holiday_editions.md`, last block.
+
 **2026-12-10 19:21 PT — station 5 laser: #51510 Woodford "Happy Holidays" ENGRAVED by York (flat bed). Laser left in FLAT-BED mode.**
 - York scaled the art to 72.0 x 27.8 mm ("it sat a lot better") and ran it himself. Saved as `C:\LG\engraving\christmas-2026\holidays-woodford-72mm.lbrn2` (open in LightBurn, no unsaved changes; ENGRAVE 85 / 60 output ON, TAPE TEST output OFF; Start From Current Position, Job Origin center). The 79 mm file is the old size.
 - `ui.sh`: start every steps file with `activate|<window>` (Open dialog = `activate|Open Project`, Save As = `keys|^+s` then `activate|Save Project`, file name box 400,368); without it the keys go to the task's own terminal window, which sits in front.
