@@ -1,5 +1,10 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-10 19:21 PT — station 5 laser: #51510 Woodford "Happy Holidays" ENGRAVED by York (flat bed). Laser left in FLAT-BED mode.**
+- York scaled the art to 72.0 x 27.8 mm ("it sat a lot better") and ran it himself. Saved as `C:\LG\engraving\christmas-2026\holidays-woodford-72mm.lbrn2` (open in LightBurn, no unsaved changes; ENGRAVE 85 / 60 output ON, TAPE TEST output OFF; Start From Current Position, Job Origin center). The 79 mm file is the old size.
+- `ui.sh`: start every steps file with `activate|<window>` (Open dialog = `activate|Open Project`, Save As = `keys|^+s` then `activate|Save Project`, file name box 400,368); without it the keys go to the task's own terminal window, which sits in front.
+- Order side: memory `project_lg_engraved_holiday_editions.md` (last blocks).
+
 **2026-12-10 12:30 PT — station 5 laser: AV1016 text job staged ("2027 / BANNATYNE" on a Don Julio 1942 Lunar New Year, Agave Vault). ENGRAVED by York ~15:10 PT (flat bed, front). Laser left in FLAT-BED mode.**
 - Open in LightBurn: `C:\LG\engraving\av1016\AV1016 2027 BANNATYNE 2-LINE ROTARY 55mm CONE.lbrn2` (no unsaved changes; ENGRAVE 85 / 60 output OFF, TAPE TEST 500 / 12 / 0.3 output ON; Start From Current Position, Job Origin center). The Woodford file's unsaved layer toggles were discarded.
 - CONE = art stretched x1.12 around the bottle (61.6 mm in the file, 55 x 13.6 mm on the glass): the rollers drive the bottle at its 72 mm base, the text band is about 64 mm across. Photo estimates; the tape test decides. Run sheet next to the file: `AV1016-HOW-TO.txt`. Source: `~/Documents/LG-Engraving/av1016-dj1942-bannatyne/make_text.py "2027|BANNATYNE" 55 cone=1.12`.
