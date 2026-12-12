@@ -1,5 +1,11 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-11 17:20 PT — station 5 laser: Jacob Mansour's Mosher logo was engraved on a Blanton's Gold by York (flat bed, flat face). Nothing is waiting at the laser.**
+
+- LightBurn still has `C:\LG\engraving\jacob-mosher\Mosher Logo Blantons Gold FLAT 28mm.lbrn2` open, layer toggles as York left them. Laser is in FLAT-BED mode; X keypad jog acceleration is 1500 (was 4500).
+- The bottle ships on ShipStation order ENG-JACOB-1211 (UPS by Unishippers 2nd Day Air, pick `BG-ENGRAVED` from ENG-01), by Mon 12/14.
+- Placement mockup for the next logo job on a Blanton's: `mockup-placement.png` in the same folder (upper front facet, centred above the printed lines); generator `make_mockup.py` next to `make_logo.py` on the MacBook (`~/Documents/LG-Engraving/jacob-mosher-blantons-gold/`).
+
 **2026-12-11 15:56 PT — station 5 laser: Jacob Mansour's "Mosher Design Co." logo for a Blanton's Gold is open in LightBurn, NOT engraved. The three Woodford "Merry Christmas" bottles (#51602, #51608, #51692) were engraved by York and released 15:43 PT.**
 
 - LightBurn has `C:\LG\engraving\jacob-mosher\Mosher Logo Blantons Gold FLAT 28mm.lbrn2` open (28.0 x 21.9 mm, last year's Orchard width). TAPE TEST layer output ON (500 mm/s, 12 %, 0.3 mm), ENGRAVE layer output OFF (85 mm/s, 60 %, 0.1 mm). Start From = Current Position, Job Origin = centre. Flat bed, bottle on its back, neck to the back.
