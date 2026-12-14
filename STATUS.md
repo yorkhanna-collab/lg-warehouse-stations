@@ -1,5 +1,10 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-13 16:25 PT — station 5 laser: two Woodford "Merry Christmas" bottles staged for LG #51828 and #51884. NOT engraved yet. Laser was powered OFF at 16:13 PT (COM3 "Unknown").**
+- Open in LightBurn: `C:\LG\engraving\christmas-2026\merry-woodford-83mm.lbrn2` (83 x 28.3 mm; ENGRAVE 85 / 60 output ON, TAPE TEST output OFF, unsaved; Start From Current Position, Job Origin center). The Mosher logo file's unsaved layer toggles were discarded (that job was engraved 12/11). Flat-bed as left 12/11; Rotary Setup not opened with the laser off.
+- Opened with `keys|^o` (the Open Project dialog came first this time, the Save Project? prompt came AFTER Enter: `activate|Save Project`, Discard 689,492). A OneDrive toast sat over the Laser panel: closed with `click|1322|573`.
+- Order side (Finale ENG-01, `eng-force-pick` conversions): memory `project_lg_engraved_holiday_editions.md`, last block.
+
 **2026-12-11 17:20 PT — station 5 laser: Jacob Mansour's Mosher logo was engraved on a Blanton's Gold by York (flat bed, flat face). Nothing is waiting at the laser.**
 
 - LightBurn still has `C:\LG\engraving\jacob-mosher\Mosher Logo Blantons Gold FLAT 28mm.lbrn2` open, layer toggles as York left them. Laser is in FLAT-BED mode; X keypad jog acceleration is 1500 (was 4500).
