@@ -1,5 +1,11 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-14 18:10 PT — station 5 laser: "Firas" and "Dani" ENGRAVED + gold filled by York on two Johnnie Walker Blue Year of the Goat (Fadi Gulli, LG #52346). Nothing is waiting at the laser.**
+- Files: `C:\LG\engraving\fadi-52346\52346 FIRAS JW Blue Goat SCRIPT FLAT 24x10mm.lbrn2` and `52346 DANI JW Blue Goat SCRIPT FLAT 25x10mm.lbrn2` (Kaushan script, capital 10 mm; ENGRAVE 85 / 60 / 0.1 saved OFF, TAPE TEST 500 / 12 / 0.3 saved ON), plus `FADI-52346-HOW-TO.txt` and two mockups. Source + generator: MacBook `~/Documents/LG-Engraving/fadi-gulli-jw-blue-goat/`.
+- LightBurn is left on the DANI file with York's layer switches unsaved. Flat-bed mode, read from the controller 16:49 PT (Enable Rotary OFF, Mirror Output OFF, 6900 / 63.5). The old `merry-woodford-83mm *` was closed with Discard.
+- `ui.sh` Open-dialog trap: `activate|Open Project` + typed path misses the File name box and Enter opens the first file in the list. Click the box (320,442), Ctrl+A, type, then click Open (513,472). PowerShell over ssh: use `-EncodedCommand`, plain quoting eats `$_`.
+- Order side (ENG-01, hold, carrier): memory `project_lg_fadi_gulli_holiday_gifts_2026.md`, last blocks.
+
 **2026-12-13 18:45 PT — station 5 laser: both Woodford "Merry Christmas" bottles (#51828, #51884) ENGRAVED by York and released. Nothing is waiting at the laser.**
 - LightBurn was left on `merry-woodford-83mm *` (layer toggles unsaved, ENGRAVE on / TAPE TEST off as staged 16:23 PT; whether York resized is not known: check Width before the next bottle). Flat-bed mode.
 
