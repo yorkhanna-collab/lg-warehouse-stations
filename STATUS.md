@@ -1,5 +1,11 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-15 18:20 PT — station 5 laser: 8 Veuve Clicquot "Happy Holidays" staged for LG #52540 (first Veuve ever). NOT engraved yet. Laser was powered OFF at 18:07 PT (COM3 "Unknown") and the controller is still in FLAT-BED mode.**
+- Open in LightBurn: `C:\LG\engraving\christmas-2026\holidays-veuve-clicquot-62mm.lbrn2` (rotary art, neck left, 62 mm around x 23.9 mm along; TAPE TEST 500 / 12 / 0.3 output ON, ENGRAVE 85 / 60 / 0.1 output OFF, as saved; Start From Current Position, Job Origin center). Both Veuve files were re-written with the light test layer and re-copied (md5 checked). The DANI file's unsaved switches were discarded.
+- Run sheet: `C:\LG\engraving\christmas-2026\VEUVE-52540-HOW-TO.txt`.
+- Owed after York's "laser on": Rotary Setup (Ctrl+Shift+R) -> Enable Rotary ON, Mirror OFF, 6900 / 63.5, read back; he moves the Y cable with the power off and presses Reset. Never open Rotary Setup with the laser off.
+- Order side (ENG-01, hold, release): memory `project_lg_engraved_holiday_editions.md`, last block.
+
 **2026-12-14 18:10 PT — station 5 laser: "Firas" and "Dani" ENGRAVED + gold filled by York on two Johnnie Walker Blue Year of the Goat (Fadi Gulli, LG #52346). Nothing is waiting at the laser.**
 - Files: `C:\LG\engraving\fadi-52346\52346 FIRAS JW Blue Goat SCRIPT FLAT 24x10mm.lbrn2` and `52346 DANI JW Blue Goat SCRIPT FLAT 25x10mm.lbrn2` (Kaushan script, capital 10 mm; ENGRAVE 85 / 60 / 0.1 saved OFF, TAPE TEST 500 / 12 / 0.3 saved ON), plus `FADI-52346-HOW-TO.txt` and two mockups. Source + generator: MacBook `~/Documents/LG-Engraving/fadi-gulli-jw-blue-goat/`.
 - LightBurn is left on the DANI file with York's layer switches unsaved. Flat-bed mode, read from the controller 16:49 PT (Enable Rotary OFF, Mirror Output OFF, 6900 / 63.5). The old `merry-woodford-83mm *` was closed with Discard.
