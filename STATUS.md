@@ -1,5 +1,10 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-15 19:55 PT — station 5 laser: all 8 Veuve Clicquot "Happy Holidays" for LG #52540 ENGRAVED by York and released. Nothing is waiting at the laser. Laser is in ROTARY mode.**
+- Bottle 1 was lost: it was run with Enable Rotary still OFF (design stretched about 3x around the bottle). Enable Rotary ON written + read back 18:38 PT (Roller, Y, Mirror OFF, 6900 / 63.5). Next flat bottle: Enable Rotary OFF, Y cable back on the gantry, Reset.
+- York's size is the Veuve standard: 75.0 x 28.9 mm, saved as `C:\LG\engraving\christmas-2026\holidays-veuve-clicquot-75mm.lbrn2` (disk copy: ENGRAVE 85 / 60 output OFF, TAPE TEST 500 / 12 / 0.15 output ON). The copy open in LightBurn has ENGRAVE on as he ran it. 60 % ran hot on this glass: next run, test at about 45 %.
+- Rule from tonight: a staged file keeps BOTH layer outputs off until Rotary Setup has been read back in the mode the job needs.
+
 **2026-12-15 18:20 PT — station 5 laser: 8 Veuve Clicquot "Happy Holidays" staged for LG #52540 (first Veuve ever). NOT engraved yet. Laser was powered OFF at 18:07 PT (COM3 "Unknown") and the controller is still in FLAT-BED mode.**
 - Open in LightBurn: `C:\LG\engraving\christmas-2026\holidays-veuve-clicquot-62mm.lbrn2` (rotary art, neck left, 62 mm around x 23.9 mm along; TAPE TEST 500 / 12 / 0.3 output ON, ENGRAVE 85 / 60 / 0.1 output OFF, as saved; Start From Current Position, Job Origin center). Both Veuve files were re-written with the light test layer and re-copied (md5 checked). The DANI file's unsaved switches were discarded.
 - Run sheet: `C:\LG\engraving\christmas-2026\VEUVE-52540-HOW-TO.txt`.
