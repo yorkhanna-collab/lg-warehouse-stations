@@ -1,5 +1,14 @@
 # STATUS — lg-warehouse-stations
 
+**2026-12-17 20:25 PT — station 5 laser: the Woodford "Happy Holidays" for LG #53097 was ENGRAVED by York and released 20:23 PT. Nothing is waiting at the laser. Laser is in FLAT-BED mode.**
+- LightBurn left on `holidays-woodford-72mm *` (ENGRAVE on / TAPE TEST off, unsaved; whether York resized was not re-read). Enable Rotary OFF, read back 20:14 PT after his Reset.
+- Next Veuve (rotary): Enable Rotary ON, Y cable to the rotary, Reset, read back before any output goes on.
+
+**2026-12-17 20:10 PT — station 5 laser: one Woodford "Happy Holidays" staged for LG #53097. NOT engraved yet. Laser is ON and back in FLAT-BED mode.**
+- Open in LightBurn: `C:\LG\engraving\christmas-2026\holidays-woodford-72mm.lbrn2` (72.0 x 27.8 mm). BOTH layer outputs OFF (unsaved): ENGRAVE goes on only after York has the Y cable on the gantry and has pressed Reset.
+- Rotary Setup read from the controller 20:04 PT: Enable Rotary was ON (Veuve run). Written OFF and read back 20:06 PT (Mirror OFF, 6900 / 63.5).
+- Order side: plain bottle moved 023-06 -> ENG-01 in Finale 19:54, `eng-force-pick` converted it to `WR-ENGRAVED` at 20:02. Memory `project_lg_engraved_holiday_editions.md`, last block.
+
 **2026-12-15 19:55 PT — station 5 laser: all 8 Veuve Clicquot "Happy Holidays" for LG #52540 ENGRAVED by York and released. Nothing is waiting at the laser. Laser is in ROTARY mode.**
 - Bottle 1 was lost: it was run with Enable Rotary still OFF (design stretched about 3x around the bottle). Enable Rotary ON written + read back 18:38 PT (Roller, Y, Mirror OFF, 6900 / 63.5). Next flat bottle: Enable Rotary OFF, Y cable back on the gantry, Reset.
 - York's size is the Veuve standard: 75.0 x 28.9 mm, saved as `C:\LG\engraving\christmas-2026\holidays-veuve-clicquot-75mm.lbrn2` (disk copy: ENGRAVE 85 / 60 output OFF, TAPE TEST 500 / 12 / 0.15 output ON). The copy open in LightBurn has ENGRAVE on as he ran it. 60 % ran hot on this glass: next run, test at about 45 %.
